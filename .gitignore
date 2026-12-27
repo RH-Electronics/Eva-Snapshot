@@ -1,0 +1,26 @@
+# Allow-list the distribution. Never add model files, chat exports or local settings.
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/setup.sh
+!/requirements-tested.txt
+!/snapshot.example.json
+!/eva.py
+!/audit.py
+!/runtime.py
+!/weights.py
+!/web/
+!/web/chat.py
+!/web/index.html
+!/web/ui.js
+!/web/style.css
+!/tests/
+!/tests/browser.py
+!/tests/fixture.py
+!/tests/negative.py
+!/tests/e2e.sh
+!/docs/
+!/docs/preview.png
+!/docs/TESTS.md
+!/SHA256SUMS

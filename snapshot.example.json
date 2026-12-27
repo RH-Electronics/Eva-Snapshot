@@ -1,0 +1,19 @@
+{
+  "name": "Eva-next",
+  "base": "~/models/unsloth-gemma-4-31B-it",
+  "adapter": "/absolute/path/to/final_lora",
+  "work": "~/eva-snapshots",
+  "llama_cpp": "~/src/llama.cpp",
+  "bin": "~/src/llama.cpp/build/bin",
+  "base_sha256": null,
+  "base_aliases": [],
+  "exclude_nontext": false,
+  "expected_pairs": null,
+  "mmproj": null,
+  "mmproj_sha256": null,
+  "context": 16384,
+  "web_port": 8790,
+  "llama_port": 8791,
+  "server_args": ["-ngl", "all", "--split-mode", "layer", "--tensor-split", "2,1"],
+  "threads": 6
+}

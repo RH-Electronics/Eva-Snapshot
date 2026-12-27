@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eva · Snapshot</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <svg viewBox="0 0 44 44">
+          <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <ellipse
+              cx="22"
+              cy="22"
+              rx="9"
+              ry="21"
+              transform="rotate(45 22 22)"
+            />
+            <ellipse
+              cx="22"
+              cy="22"
+              rx="9"
+              ry="21"
+              transform="rotate(-45 22 22)"
+            />
+          </g>
+          <circle cx="22" cy="22" r="4" fill="currentColor" /></svg
+        >Snapshot<button id="hide" class="mobile" aria-label="Закрыть">
+          ×
+        </button>
+      </div>
+      <button id="new"><i data-icon="plus"></i>Новый чат</button>
+      <div class="section">ДИАЛОГИ</div>
+      <nav id="list"></nav>
+      <div id="local"><i data-icon="lock"></i>История в этом браузере</div>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" class="mobile" aria-label="Диалоги">☰</button
+        ><strong id="model">Загрузка…</strong
+        ><button id="status" title="Проверить подключение">Проверяю…</button>
+        <span class="space"></span
+        ><button
+          id="export"
+          title="Скачать диалог в Markdown"
+          aria-label="Экспорт"
+        >
+          <i data-icon="save"></i>
+        </button>
+        <button
+          id="tune"
+          title="Параметры и системный промпт"
+          aria-label="Параметры"
+        >
+          <i data-icon="tune"></i>
+        </button>
+      </header>
+      <section id="scroll">
+        <div id="empty">
+          <canvas
+            id="art"
+            width="1080"
+            height="540"
+            aria-hidden="true"
+          ></canvas>
+          <h1>Привет, Лёша<span>.</span></h1>
+          <p>С чего начнём сегодня?</p>
+          <div id="ideas">
+            <button>Фантазия</button><button>Смена темы</button
+            ><button>Вопрос по физике</button>
+          </div>
+        </div>
+        <div id="thread"></div>
+      </section>
+      <footer>
+        <div id="err" hidden></div>
+        <div id="panel">
+          <div class="row">
+            <strong>Сила LoRA</strong><span class="chip">Q8 · Head BF16</span
+            ><span class="space"></span><span id="applied">Сервер —</span
+            ><output id="val">0.00</output>
+          </div>
+          <input
+            id="power"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="0"
+            aria-label="Сила LoRA"
+          />
+          <div id="ticks">
+            <button>0.00</button><button>0.25</button><button>0.40</button
+            ><button>0.60</button><button>0.85</button><button>1.00</button>
+          </div>
+          <div id="box">
+            <textarea
+              rows="1"
+              id="msg"
+              placeholder="Напиши Эве…"
+              aria-label="Сообщение"
+            ></textarea
+            ><button id="send" aria-label="Отправить">
+              <i data-icon="up"></i>
+            </button>
+          </div>
+        </div>
+        <div class="row foot">
+          <button id="choose" title="Скопировать выбор для Hermes">
+            Выбрать для сборки
+          </button>
+          <div id="info">Коэффициент применяется при отправке</div>
+        </div>
+      </footer>
+    </main>
+    <dialog id="prefs">
+      <form id="form">
+        <div class="row">
+          <h2>Настройки чата</h2>
+          <span class="space"></span
+          ><button type="button" id="cancel" aria-label="Закрыть">×</button>
+        </div>
+        <label
+          >Системный промпт<textarea
+            id="system"
+            rows="6"
+            placeholder="Можно оставить пустым"
+          ></textarea>
+        </label>
+        <div id="grid"></div>
+        <p>
+          «Повторить» даёт новый случайный вариант. «Только LoRA» сохраняет
+          исходное случайное число и открывает сравнение. Обе кнопки используют
+          исходный промпт и настройки. При температуре 0 ответы могут совпадать.
+          Режим размышления отключается при запуске сервера.
+        </p>
+        <div class="row">
+          <button type="button" id="reset">По умолчанию</button
+          ><span class="space"></span><button class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="compare">
+      <div class="row">
+        <h2>Сравнение ответов</h2>
+        <span class="space"></span
+        ><button id="closecompare" aria-label="Закрыть">×</button>
+      </div>
+      <div id="columns"></div>
+    </dialog>
+    <dialog id="choice">
+      <div class="row">
+        <h2>Коэффициент для сборки</h2>
+        <span class="space"></span
+        ><button id="dismiss" aria-label="Закрыть">×</button>
+      </div>
+      <p>Отправь эту строку агенту. Чат сам не запускает сборку.</p>
+      <textarea
+        id="handoff"
+        rows="4"
+        readonly
+        aria-label="Выбор для Hermes"
+      ></textarea>
+      <div class="row">
+        <button class="primary" id="copyChoice">Скопировать</button>
+      </div>
+    </dialog>
+  </body>
+</html>
